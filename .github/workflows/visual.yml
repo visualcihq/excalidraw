@@ -1,0 +1,38 @@
+# Visual tests: screenshots of fixture scenes and of the editor (playwright/),
+# compared by VisualCI with the approved ones. Changes show up on the pull
+# request for review.
+name: Visual tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.x
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Take the screenshots
+        env:
+          VISUALCI_OUT: ${{ github.workspace }}/visualci-out
+        run: pnpm test:visual
+      - uses: DocSpring/visualci/clients/github-action@v0.2.33
+        if: ${{ !cancelled() }}
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out

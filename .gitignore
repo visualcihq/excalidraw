@@ -25,3 +25,9 @@ dev-dist
 html
 meta*.json
 .claude
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/visualci-out/

@@ -1,6 +1,6 @@
 import path from "path";
 
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
@@ -17,6 +17,8 @@ export default defineConfig({
     },
     setupFiles: ["./setupTests.ts"],
     globals: true,
+    // playwright/ holds the visual tests (playwright-ct.config.ts)
+    exclude: [...configDefaults.exclude, "playwright/**"],
     environment: "jsdom",
     // don't list skipped tests in the failure tree — keeps output readable
     hideSkippedTests: true,
