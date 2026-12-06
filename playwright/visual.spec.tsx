@@ -96,3 +96,21 @@ test.describe("phone", () => {
     });
   }
 });
+
+test.describe("150% display", () => {
+  test.use({ deviceScaleFactor: 1.5 });
+
+  test("image export 150%", async ({ mount, page }) => {
+    await mountScene(mount, page, {
+      name: "arrows",
+      theme: "light",
+      zen: false,
+    });
+    await page.getByTestId("main-menu-trigger").click();
+    await page.getByTestId("image-export-button").click();
+    await expect(page.locator(".ImageExportModal")).toBeVisible();
+    await settle(page);
+    await page.waitForTimeout(1000);
+    await shoot(page, "editor-150/image-export/light");
+  });
+});
